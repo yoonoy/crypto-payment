@@ -3,60 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Crypto Pay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 6 16.5 16 22l10-5.5z' fill='%236366f1'/%3E%3Cpath d='m6 18.5 10 11.5 10-11.5L16 24z' fill='%23a78bfa'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-eth" viewBox="0 0 24 24"><path d="M12 2 5 12.2 12 16l7-3.8z" fill="currentColor" opacity=".9"/><path d="m5 13.6 7 8.4 7-8.4-7 3.9z" fill="currentColor" opacity=".55"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Zm13 6h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2m3.5-6.9L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+</svg>
+
+<!-- Login -->
 <section id="loginScreen">
-  <div class="card" id="loginCard">
+  <div class="card glass login-card">
+    <div class="logo-mark"><svg><use href="#i-eth"/></svg></div>
     <h1>Crypto Pay</h1>
-    <p class="sub">Войдите, чтобы открыть демо-сайт.</p>
-    <label for="pw">Пароль сайта</label>
-    <input id="pw" type="password" autocomplete="current-password">
-    <button id="loginBtn">Войти</button>
+    <p class="sub">Демо платёжного сервиса · сеть Sepolia</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="pw">Пароль сайта</label>
+      <div class="input-wrap">
+        <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        <button type="button" class="icon-btn in-input" id="pwToggle" aria-label="Показать пароль"><svg><use href="#i-eye"/></svg></button>
+      </div>
+      <button type="submit" class="btn primary block" id="loginBtn"><span>Войти</span></button>
+    </form>
   </div>
 </section>
 
+<!-- App -->
 <main hidden>
-  <div class="row"><h1>Crypto Pay</h1><button class="ghost" id="logoutSite">Выйти</button></div>
-  <p class="sub">Демо-сайт платёжного сервиса. Сеть Sepolia (тестовые ETH).</p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark sm"><svg><use href="#i-eth"/></svg></div>
+      <div>
+        <div class="brand-name">Crypto Pay</div>
+        <div class="net"><span class="live-dot"></span>Sepolia testnet</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Сменить тему"><svg><use href="#i-moon"/></svg></button>
+      <button class="btn ghost sm" id="logoutSite"><svg><use href="#i-out"/></svg><span>Выйти</span></button>
+    </div>
+  </header>
 
-  <div class="grid">
-    <section class="card">
-      <h2>Клиент</h2>
-      <div id="clientBox"></div>
-    </section>
-  </div>
+  <section class="hero card glass" id="clientBox"></section>
 
-  <div class="grid section-spaced">
-    <section class="card">
-      <h2>3. Пополнить баланс (крипта)</h2>
-      <label for="topAmt">Сумма, ETH</label>
-      <input id="topAmt" value="0.01" inputmode="decimal">
-      <button id="topBtn">Получить адрес</button>
-    </section>
+  <section class="actions">
+    <div class="tabs" role="tablist" aria-label="Действие">
+      <button role="tab" class="tab active" data-tab="topup" aria-selected="true"><svg><use href="#i-plus"/></svg>Пополнить</button>
+      <button role="tab" class="tab" data-tab="balance" aria-selected="false"><svg><use href="#i-wallet"/></svg>С баланса</button>
+      <button role="tab" class="tab" data-tab="crypto" aria-selected="false"><svg><use href="#i-send"/></svg>Криптой</button>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </div>
 
-    <section class="card">
-      <h2>4. Оплатить с баланса</h2>
-      <label for="balAmt">Сумма, ETH</label>
-      <input id="balAmt" value="0.002" inputmode="decimal">
-      <button id="balBtn">Оплатить</button>
-    </section>
+    <form class="card glass action-panel" id="actionForm">
+      <p class="action-desc" id="actionDesc"></p>
+      <label for="amount">Сумма</label>
+      <div class="amount-field">
+        <input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        <span class="unit"><svg><use href="#i-eth"/></svg>ETH</span>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="hint" id="amountHint"></p>
+      <button type="submit" class="btn primary block" id="actionBtn"><span>Продолжить</span></button>
+    </form>
+  </section>
 
-    <section class="card">
-      <h2>5. Оплатить криптой напрямую</h2>
-      <label for="cryAmt">Сумма, ETH</label>
-      <input id="cryAmt" value="0.005" inputmode="decimal">
-      <button id="cryBtn">Получить адрес</button>
-    </section>
-  </div>
-
-  <section class="card section-spaced">
-    <div class="row"><h2>Платежи</h2><span class="mu">статус обновляется сам</span></div>
-    <div id="list"><p class="mu">Пока пусто.</p></div>
+  <section class="card glass payments">
+    <div class="pay-head">
+      <div>
+        <h2>Платежи</h2>
+        <div class="mu sync"><span class="sync-dot"></span>обновляется каждые 5 сек</div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">Все <b id="cAll">0</b></button>
+        <button class="chip" data-filter="active">Активные <b id="cActive">0</b></button>
+        <button class="chip" data-filter="done">Завершённые <b id="cDone">0</b></button>
+      </div>
+    </div>
+    <div id="list"></div>
   </section>
 </main>
-<div id="toast"></div>
+
+<!-- Refund dialog -->
+<dialog id="refundDlg" class="card glass">
+  <form method="dialog" id="refundForm">
+    <div class="dlg-icon"><svg><use href="#i-undo"/></svg></div>
+    <h2>Возврат платежа</h2>
+    <p class="mu" id="refundInfo"></p>
+    <div id="refundAddrWrap">
+      <label for="refundAddr">Адрес ETH для возврата</label>
+      <input id="refundAddr" placeholder="0x…" autocomplete="off" spellcheck="false">
+      <p class="hint err" id="refundErr"></p>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" id="refundCancel">Отмена</button>
+      <button type="submit" class="btn danger" id="refundOk" value="ok"><span>Вернуть</span></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
 
 <script src="/app.js" defer></script>
 </body>
